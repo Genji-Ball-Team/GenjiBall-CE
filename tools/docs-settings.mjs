@@ -97,12 +97,13 @@ export async function readSettings() {
     }
   }
   const seen = new Set();
-  for (const { category, name } of settings) {
+  for (const { category, name, options = [] } of settings) {
     const key = `${category} > ${name}`;
-    // The Workshop rejects a blank category or name, or one containing {, } or :.
-    for (const [what, text] of [["category", category], ["name", name]]) {
-      if (typeof text !== "string" || text.trim() === "" || /[{}:]/.test(text)) {
-        throw new Error(`Setting "${key}": the ${what} must not be blank or contain {, } or :.`);
+    // The Workshop rejects a blank category, name or enum option, or one containing {, }, (, ) or :.
+    const texts = [["category", category], ["name", name], ...options.map((option) => ["option", option])];
+    for (const [what, text] of texts) {
+      if (typeof text !== "string" || text.trim() === "" || /[{}():]/.test(text)) {
+        throw new Error(`Setting "${key}": the ${what} ${JSON.stringify(text)} must not be blank or contain {, }, (, ) or :.`);
       }
     }
     // The Workshop compares names ignoring case and spacing.

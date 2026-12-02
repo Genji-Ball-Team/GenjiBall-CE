@@ -81,7 +81,7 @@ rule "Settings - Workshop settings":
     #bot: one option per BotPreset. Monx spot: one per MonxSpot. Monx shots: one per MonxShots.
     #My bot: one option per entry of the preset lists in botMixParts
     botSettings = [
-        createWorkshopSettingEnum("50 - Features", "bot", 0, ["none", "zBozo", "firebuss", "lucybuss", "azertybuss", "Monx (ball machine)", "My bot"], 1),
+        createWorkshopSettingEnum("50 - Features", "bot", 0, ["none", "zBozo", "firebuss", "lucybuss", "azertybuss", "Monx", "My bot"], 1),
         createWorkshopSettingEnum("50 - Features", "Monx spot", 0, ["original", "opposite", "side", "other side", "close"], 5),
         createWorkshopSettingEnum("50 - Features", "Monx shots", 0, ["random floor", "long bounce", "at the player", "mix"], 6),
         createWorkshopSettingInt("50 - Features", "Monx ball speed", 0, 0, 800, 7),
