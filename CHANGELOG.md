@@ -4,7 +4,6 @@ Notable changes to Genji Ball CE. Add a line under **Unreleased** in your PR. It
 
 ## Unreleased
 
-- Fix: the Workshop code on `main` couldn't be pasted ("Categories and names of workshop settings may not be blank and may not contain ( ) or :"). The "50 - Features > bot" option "Monx (ball machine)" is now "Monx"; the bot is the same.
 - **1v1** in "50 - Features", a mode with the same queue as duels. First to "1v1 first to" (15) round wins takes the set and stays on, and the loser goes to the end of the queue. The ball goes to the two players in turn. Between points the countdown is "1v1 point countdown" (2 s, like duels; below 2 s the duel freeze shrinks with it), and the pause is "1v1 point pause" (1 s). Leaving mid-set loses it. The scoreboard counts sets won, and the top of the screen shows the set score and who's next. "1v1 match length" (0 = no timer) replaces "match length": the last set is finished, then the most sets won wins, with a tiebreaker set on a tie. With duels on too, 1v1 plays. 1v1 has no bot, and is off with tournament mode (so the Tournament presets), endless mode and Sandbox mode. Uses global 18 (`oneVOneState`), player 32 (`setPoints`) and subroutines 29–30. Ball feel label: the feel-lock snapshot is updated for `setupFinal`, which plays as before with 1v1 off.
 - Bots: **My bot** in "50 - Features > bot", named `[BOT] My bot`: the host picks whose shots (with the camera), movement, after-shot moves and deflect it uses ("My bot shots", "My bot movement", "My bot after shot", "My bot deflect"). Each part keeps its preset's numbers (#204).
 - Bots: new bot **Monx** (by gybbus), a ball machine, in "50 - Features > bot". It stays pinned to a spot ("Monx spot"), never misses, and shoots into the floor, as a long bounce, at the player or a mix ("Monx shots"). "Monx ball speed" sets the ball's speed after each of its shots. The library gains pinned movement and two shots toward the middle. The bot settings are now one global array, `botSettings` (#203).
@@ -26,7 +25,7 @@ Notable changes to Genji Ball CE. Add a line under **Unreleased** in your PR. It
 
 ## v1.3.3
 
-- `npm run check` fails when a Workshop setting's category, name or dropdown option is blank or contains `{`, `}`, `(`, `)` or `:`, which the Workshop rejects.
+- `npm run check` fails when a Workshop setting's category or name is blank or contains `{`, `}` or `:`, which the Workshop rejects.
 - Documented that the Workshop code must be imported into a new custom game: importing on top of an existing one can fail with a Workshop settings error.
 - `main` is now the development branch, and PRs go there. Version branches (`v1.3.2`, …) are release snapshots and variants.
 - The release workflow updates an existing release instead of failing when a tag is re-pushed.

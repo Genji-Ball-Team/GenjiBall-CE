@@ -48,7 +48,7 @@ The settings tables in [hosting.md](hosting.md#workshop-settings) are generated 
 - **What it does** is hand-written. Edit it in `hosting.md` as usual, and the script keeps it, matched by setting name.
 - A unit after a range (`1–10 s`, `0–10 m`, `5–180°`) is hand-written too, and kept the same way.
 
-`npm run check` fails when the tables don't match the source, when a setting has no description, when a category has no table, or when a setting's category, name or dropdown option is blank or contains `{`, `}`, `(`, `)` or `:` (the Workshop rejects those). After adding, renaming or changing a setting, run `npm run docs:settings`, write the description of any new row, and commit `docs/hosting.md`. A renamed setting gets a new, empty row: the script names the row it removed, so you can copy the description over. A new category needs its own `### <category>` section with the comment and a table header, which the script then fills.
+`npm run check` fails when the tables don't match the source, when a setting has no description, when a category has no table, or when a setting's category or name is blank or contains `{`, `}` or `:` (the Workshop rejects those). After adding, renaming or changing a setting, run `npm run docs:settings`, write the description of any new row, and commit `docs/hosting.md`. A renamed setting gets a new, empty row: the script names the row it removed, so you can copy the description over. A new category needs its own `### <category>` section with the comment and a table header, which the script then fills.
 
 ## Testing in-game
 
