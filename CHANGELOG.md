@@ -4,6 +4,8 @@ Notable changes to Genji Ball CE. Add a line under **Unreleased** in your PR. It
 
 ## Unreleased
 
+- Network resync, ported from v1.3.3R (Genji Ball vTec's "Hack: Fix BallPosition network sync"): a new rule, `Ball Physics - network resync`, restarts the ball's direction chase 20 times a second while the ball is out (Original physics, Modern or Rapid motion), so every player's copy of the ball stays in step with the server and it no longer seems to pass through an orbiting player. On by default, and hosts can turn it off with "10 - Ball > network resync" (no preset forces it). Ball feel change. The vTec join sit-out from v1.3.3R is not ported.
+- "30 - Player > double sens" is on by default (players can press Ultimate to switch aim speed). Hosts can still turn it off; no preset forces it.
 - Brought the docs on the `v1.3.3` branch in line with `main` after the release: import codes `926FG` (v1.3.3) and `11M60` (v1.3.3T) in the README, `docs/hosting.md` and the release notes, and `v1.3.3T` instead of the retired `v1.3.2T` as the Teams variant. No code changes.
 
 ## v1.3.3
