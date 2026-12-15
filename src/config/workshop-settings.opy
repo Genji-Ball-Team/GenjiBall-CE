@@ -108,7 +108,7 @@ rule "Settings - Workshop settings":
     #One entry per AddOnSetting field (config/constants.opy), in that order.
     #Each setting may only be read once, so read them here and nowhere else.
     addOnSettings = [
-        createWorkshopSettingBool("30 - Player", "double sens", false, 7),
+        createWorkshopSettingBool("30 - Player", "double sens", true, 7),
         createWorkshopSettingBool("50 - Features", "custom abilities", false),
         createWorkshopSettingBool("80 - Visual", "x-ray", false),
         createWorkshopSettingBool("80 - Visual", "tracing mode", false, 1),

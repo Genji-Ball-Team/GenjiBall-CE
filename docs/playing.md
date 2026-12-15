@@ -34,7 +34,7 @@ You can also hit the ball by **dashing into it**. It redirects the same way, but
 | **Interact** (tap) | Simple HUD: hides the Discord/controls text |
 | **Interact** (hold) | Zen mode: hides the hero HUD and shows big Dash/Deflect ready indicators |
 | **Melee** | Toggle anti-rubberbanding (see below) |
-| **Ultimate** | Toggle double sensitivity (only if the host enabled it) |
+| **Ultimate** | Toggle double sensitivity (on unless the host turned it off) |
 | **Jump** on a blue ring | Bounce pad (only if the host enabled bounce pads) |
 
 Quick melee, primary fire shurikens and Dragonblade are disabled.
