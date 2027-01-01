@@ -217,5 +217,5 @@ Sandbox lets you set where the ball spawns, which way it starts and how fast, fo
 - **Hold Reload** to switch between editing position, direction and speed.
 - **Jump / Crouch** changes the axis (x/y/z). Press both to flip between + and −.
 - **Interact** adds or subtracts. Hold **Ultimate** while doing it for bigger steps.
-- The current values are shown on the HUD, and the spawn point and direction are drawn in the world.
+- The current values are shown on the HUD. In the world, a green ball marks the spawn point and a yellow one the point the ball starts towards.
 - The host is always the first target.

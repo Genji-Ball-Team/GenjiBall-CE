@@ -4203,7 +4203,8 @@ rule ("Sandbox - Show ball spawnpoint and direction") {
     }
     actions {
         Create Effect(All Players(All Teams), Orb, Color(Green), First Of(Global.sandboxState), 0.2, Position and Radius);
-        Create Effect(All Players(All Teams), Orb, Color(Yellow), Add(First Of(Global.sandboxState), Value In Array(Global.sandboxState, 1)), 0.1, Position and Radius);
+        "The direction is the point the ball starts towards (\"Active game - spawn ball\"), not an offset from the spawn point"
+        Create Effect(All Players(All Teams), Orb, Color(Yellow), Value In Array(Global.sandboxState, 1), 0.1, Position and Radius);
     }
 }
 
