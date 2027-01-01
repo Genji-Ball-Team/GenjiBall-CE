@@ -60,7 +60,7 @@ rule "Rank tags - top 10 list":
 
     #Entity creation fail protection
     wait(1)
-    hudSubtext(getAllPlayers().filter(lambda player: player.simpleHUD == SimpleHud.OFF), "Live leaderboard: genjiball.us", HudPosition.RIGHT, -100, Color.AQUA, HudReeval.VISIBILITY)
+    hudSubtext(getAllPlayers().filter(lambda player: player.simpleHUD == SimpleHud.OFF), "Live leaderboard: ranked.genjiball.us", HudPosition.RIGHT, -100, Color.AQUA, HudReeval.VISIBILITY)
     hudSubtext(getAllPlayers().filter(lambda player: player.simpleHUD == SimpleHud.OFF), evalOnce(rankTags[0]), HudPosition.RIGHT, -99, Color.WHITE, HudReeval.VISIBILITY)
     rankedState[RankedField.TAG_LOOP] = len(rankTags) - 1
     while rankedState[RankedField.TAG_LOOP] > 0:

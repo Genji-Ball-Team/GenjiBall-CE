@@ -2,7 +2,7 @@ settings
 {
 	main
 	{
-		Description: "Welcome to Genji Ball v1.3.3 RANKED!\nDeflect the ball when targeted. Last player\nstanding wins the round. This lobby is\nlogged for the ranked leaderboard at\ngenjiball.us. Ranked, tournaments and\nevents: discord.gg/sv9VVjh5pT\nReport bugs as an issue on GitHub:\ngithub.com/Genji-Ball-Team/GenjiBall-CE\n\nv1.3.2 rebuild and continued development\nby Frozonovic. Originally developed by\nMazawrath, with major updates by zSh4d0W,\nØøØøØzZØøØøØ, and the official Genji\nDodgeball community."
+		Description: "Welcome to Genji Ball v1.3.3 RANKED!\nDeflect the ball when targeted. Last player\nstanding wins the round. This lobby is\nlogged for the ranked leaderboard at\nranked.genjiball.us. Ranked, tournaments and\nevents: discord.gg/sv9VVjh5pT\nReport bugs as an issue on GitHub:\ngithub.com/Genji-Ball-Team/GenjiBall-CE\n\nv1.3.2 rebuild and continued development\nby Frozonovic. Originally developed by\nMazawrath, with major updates by zSh4d0W,\nØøØøØzZØøØøØ, and the official Genji\nDodgeball community."
 		Mode Name: "Genji Ball v1.3.3 RANKED"
 	}
 	lobby
@@ -1889,7 +1889,7 @@ rule ("Ranked log - MATCH_START") {
         "matchKey: 12 random digits, so the server can tell repeated copies of this match apart from other matches.\nKept for a tourney's final standings. Format 2 for every match, ranked ones too."
         Set Global Variable At Index(rankedState, 17, Custom String("{0}{1}", Random Integer(100000, 999999), Random Integer(100000, 999999)));
         "The build id is the last field, so an older parser ignores it (docs/ranked-log.md, \"Build id\")."
-        Log To Inspector(Custom String("GBR|{0}|2|1.3.3R|{1}|8eef561b", Total Time Elapsed, Value In Array(Global.rankedState, 17)));
+        Log To Inspector(Custom String("GBR|{0}|2|1.3.3R|{1}|2462dbc7", Total Time Elapsed, Value In Array(Global.rankedState, 17)));
         "Tourney: right after GBR, so every copy of the match has it. roundLimit is the one the match plays (totalRounds)."
         If(Compare(First Of(Value In Array(Global.rankedState, 16)), ==, True));
             Log To Inspector(Custom String("TOURNEY|{0}|{1}|{2}", Total Time Elapsed, Value In Array(Value In Array(Global.rankedState, 16), 1), Global.totalRounds));
@@ -2668,7 +2668,7 @@ rule ("Rank tags - top 10 list") {
     actions {
         "Entity creation fail protection"
         Wait(1, Ignore Condition);
-        Create HUD Text(Filtered Array(All Players(All Teams), Compare((Current Array Element).simpleHUD, ==, 0)), Null, Null, Custom String("Live leaderboard: genjiball.us"), Right, -100, Null, Null, Color(Aqua), Visible To, Default Visibility);
+        Create HUD Text(Filtered Array(All Players(All Teams), Compare((Current Array Element).simpleHUD, ==, 0)), Null, Null, Custom String("Live leaderboard: ranked.genjiball.us"), Right, -100, Null, Null, Color(Aqua), Visible To, Default Visibility);
         Create HUD Text(Filtered Array(All Players(All Teams), Compare((Current Array Element).simpleHUD, ==, 0)), Null, Null, Evaluate Once(First Of(Global.rankTags)), Right, -99, Null, Null, Color(White), Visible To, Default Visibility);
         Set Global Variable At Index(rankedState, 12, Subtract(Count Of(Global.rankTags), 1));
         While(Compare(Value In Array(Global.rankedState, 12), >, 0));

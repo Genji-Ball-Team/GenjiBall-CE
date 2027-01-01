@@ -37,7 +37,7 @@ Array(
 )
 ```
 
-- **Index 0**: one line shown under "Live leaderboard: genjiball.us", for example `Top 10 on 2026-10-05`.
+- **Index 0**: one line shown under "Live leaderboard: ranked.genjiball.us", for example `Top 10 on 2026-10-05`.
 - **Index 1 onward**: one array per entry, at most 60. First the rank tiers, **lowest first**, then the top players, **the best last**:
   - `label`: the tag over the player: the tier's name (`Grandmaster`), or a top player's place and rating (`#1 | 2074`).
   - colour: `Custom Color` with 0–255 values, used for the tag and the list line. A top player's is the colour of their tier on the site.
@@ -56,6 +56,6 @@ A player gets the tag of the last entry that lists their name, so a top player a
 
 - The entry is looked up once per player, a moment after they first spawn. A new code with new names needs a new lobby.
 - Tags follow FFA slots: one in-world text per slot (12), shown over the player in that slot while they are alive and tagged. Nothing is left behind when a player leaves.
-- The list is on the right: "Live leaderboard: genjiball.us" (sort order -100), index 0 (-99), then each entry with a list line at -30 minus its index, so the best is first and no entry's line can go above the header. Simple HUD (Interact) hides it, with "Press [Interact] to hide" (-20).
+- The list is on the right: "Live leaderboard: ranked.genjiball.us" (sort order -100), index 0 (-99), then each entry with a list line at -30 minus its index, so the best is first and no entry's line can go above the header. Simple HUD (Interact) hides it, with "Press [Interact] to hide" (-20).
 - `70 - Ranked` in the Workshop settings turns the tags (`rank tags`) and the list (`top 10 list`) off, and sets the tag's height and size ([hosting.md](hosting.md#70---ranked)).
 - There's no live rating in game. Tags change when the host gets a new code from the host tool.

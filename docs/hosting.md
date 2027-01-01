@@ -91,7 +91,7 @@ The fixed values, v1.3.3's `Default`: match length 15 min, 30 rounds, breaks eve
 | rank tags | on | | The tag over the head of the leaderboard's top 10, with their place and rating, and of other players in a rank tier, with its name ([rank-tags.md](rank-tags.md)). **off**: no tags. The `RANKS - generated` rule stays, and the top 10 list is separate. Doesn't affect ranked logging |
 | rank tag height | 1.5 | 0–5 m | How far above the player's position the tag sits |
 | rank tag size | 1 | 0.5–4 | The tag's in-world text size |
-| top 10 list | on | | The leaderboard's top 10 on the right of the screen, with the "Live leaderboard: genjiball.us" line and "Press [Interact] to hide". **off**: none of it. Doesn't affect the tags or ranked logging |
+| top 10 list | on | | The leaderboard's top 10 on the right of the screen, with the "Live leaderboard: ranked.genjiball.us" line and "Press [Interact] to hide". **off**: none of it. Doesn't affect the tags or ranked logging |
 | ranked debug HUD | off | | Host only, for debugging: the ranked log's state on the left (ranked logging on or off, whether `MATCH_START` is logged, the current round and whether it's open, players alive in the round, ids handed out, the unranked reasons). Checks logging works without the Workshop inspector open. Doesn't change what's logged, and the match still counts |
 
 ### 80 - Visual
