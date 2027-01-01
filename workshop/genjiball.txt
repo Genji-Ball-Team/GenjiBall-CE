@@ -1809,7 +1809,7 @@ rule ("Collision - collision sub") {
             Call Subroutine(dashBall);
         End;
         If(Compare((Global.prevTarget).Critslash, ==, True));
-            "ballSpeed = min(ballSpeedCap, ballSpeed * 1.2)"
+            Set Global Variable(ballSpeed, Min(Global.ballSpeedCap, Multiply(Global.ballSpeed, Max(1.2, Value In Array(Global.ballFeel, 1)))));
             Set Player Variable(Global.prevTarget, Critalert, True);
             Set Player Variable(Global.prevTarget, Critslash, False);
         Else;
@@ -4203,7 +4203,8 @@ rule ("Sandbox - Show ball spawnpoint and direction") {
     }
     actions {
         Create Effect(All Players(All Teams), Orb, Color(Green), First Of(Global.sandboxState), 0.2, Position and Radius);
-        Create Effect(All Players(All Teams), Orb, Color(Yellow), Add(First Of(Global.sandboxState), Value In Array(Global.sandboxState, 1)), 0.1, Position and Radius);
+        "The direction is the point the ball starts towards (\"Active game - spawn ball\"), not an offset from the spawn point"
+        Create Effect(All Players(All Teams), Orb, Color(Yellow), Value In Array(Global.sandboxState, 1), 0.1, Position and Radius);
     }
 }
 

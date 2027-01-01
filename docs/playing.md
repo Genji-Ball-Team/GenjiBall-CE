@@ -14,15 +14,15 @@ Stay alive longest to win the round. Each round won is worth 1 point.
    - It flies **where you are looking**.
    - The new target is the living player **closest to your crosshair**. You pick who gets it by aiming at them.
    - The ball gets **5% faster** on each hit by default, up to the max speed (400 by default).
-4. **Miss.** If the ball reaches you and you aren't deflecting, you die. The last person who hit it gets the kill. The ball disappears, a random player (never the person who just hit it) becomes the new target, and it respawns after 2 seconds (by default).
-5. **Final duel.** When only two players are left, both are placed on opposite sides of the arena and frozen for 1.5 seconds. Then it's a 1v1.
+4. **Miss.** If the ball reaches you and you aren't deflecting or dashing, you die. The last person who hit it gets the kill. The ball disappears, a random living player becomes the new target (it can be the person who just hit it), and it respawns after 2 seconds (by default).
+5. **Final duel.** When only two players are left, both are placed on opposite sides of the arena and can't move for 1.5 seconds. Then it's a 1v1.
 6. **Round won.** The last player alive gets a point. Everyone respawns and the next round starts.
 
 Players who join mid-round sit out (dead, spectating) until the next round.
 
 ### Dash-hitting
 
-You can also hit the ball by **dashing into it**. It redirects the same way, but you're knocked down for 1 second (by default; the host can change it). Use it when you can't deflect in time.
+You can also hit the ball by **dashing into it**. It redirects the same way, but you're knocked down for 1 second (by default; the host can change it). Right after a deflect, both are locked for a moment, so you can't dash then either.
 
 ## Controls
 
@@ -34,7 +34,7 @@ You can also hit the ball by **dashing into it**. It redirects the same way, but
 | **Interact** (tap) | Simple HUD: hides the Discord/controls text |
 | **Interact** (hold) | Zen mode: hides the hero HUD and shows big Dash/Deflect ready indicators |
 | **Melee** | Toggle anti-rubberbanding (see below) |
-| **Ultimate** | Toggle double sensitivity (on unless the host turned it off) |
+| **Ultimate** | Switch between normal and high aim speed (275% by default). Not with custom abilities on, or if the host turned it off |
 | **Jump** on a blue ring | Bounce pad (only if the host enabled bounce pads) |
 
 Quick melee, primary fire shurikens and Dragonblade are disabled.
@@ -46,15 +46,15 @@ On a laggy connection, pressing an ability button can make the server and your c
 ## The HUD
 
 - **Target:** `⚠ PlayerName ⚠` on the left. It turns red when the target is you.
-- **Ball speed:** color-coded, from blue (slow) to black (absurd). There are a few jokes at certain speeds.
+- **Ball speed:** the color changes as the ball gets faster.
 - **Version:** top right.
-- In the world, the ball is a red orb for the target and white for everyone else. The target sees a blue circle around the ball and a red aura around themselves, and everyone else sees a red aura on the target. With the red-green colorblind filter on, red is blue and the target's circle is yellow.
+- In the world, the ball is a red orb for the target and white for everyone else. The target sees a blue circle around the ball, and everyone else sees a red aura on the target. The target's own aura is red in first person and gray in third person. With the red-green colorblind filter on, red is blue and the target's circle is yellow.
 
 ## Tiebreakers and the end of the match
 
 The match lasts 15 minutes by default. When time runs out, the current round finishes. If two or more players are tied for the highest score, only they come back for a **tiebreaker** round, and it repeats until there's a single winner.
 
-In **tournament mode** there's no timer. The match ends after a fixed number of rounds, with optional breaks. See [hosting.md](hosting.md#40---match).
+In **tournament mode** the match doesn't end on time. It ends after a fixed number of rounds, with optional breaks. See [hosting.md](hosting.md#40---match).
 
 ## Optional modes the host can turn on
 
@@ -62,18 +62,16 @@ These are all Workshop settings. See [hosting.md](hosting.md) for how to enable 
 
 ### Custom abilities
 
-Each player gets one extra ability. **Hold Reload** between rounds, while the ball isn't out, to cycle through them.
+Each player gets one extra ability. **Hold Reload** while the ball isn't out to cycle through them.
 
 | # | Ability | Input | Cooldown |
 |---|---|---|---|
 | 1 | **Super jump**: jump very high | Crouch on the ground, then Jump | 10 s |
-| 2 | **Switch target**: steal the target and turn the ball toward you. Double-tap to take the target *without* turning the ball | Ultimate (while the ball is out and you're not the target) | 20 s (15 s double-tap) |
-| 3 | **Blink**: teleport up to 20 m where you're looking, passing through the ball | Ultimate | 10 s |
-| 4 | **Critical slash**: your next hit is a crit | Ultimate | 17 s after the crit hit |
+| 2 | **Switch target**: steal the target and turn the ball toward you. Press it twice quickly to take the target *without* turning the ball | Ultimate (while the ball is out and you're not the target) | 20 s (15 s when pressed twice) |
+| 3 | **Blink**: teleport up to 20 m where you're looking. You can go past the ball, but it can still hit you where you land | Ultimate | 10 s |
+| 4 | **Critical slash**: your next hit makes the ball 20% faster instead of 5% | Ultimate | 17 s after that hit |
 
-Cooldowns reset when a round ends and when the final duel starts.
-
-> Known issue since v1.3.2: the rule that gives Critical slash its speed boost (`Gb Abilities - stack crit slashes`) is disabled. A crit hit currently also skips the normal 5% speed-up, so it effectively does *less*. See `src/features/abilities-experimental.opy`.
+Cooldowns reset for every new round and for the final duel.
 
 ### Duels
 
@@ -90,11 +88,11 @@ Its own mode (the "1v1" setting), with the same queue as duels: everyone else wa
 
 ### Endless mode
 
-When someone dies, the ball keeps flying and goes after the player it's heading toward. The final-duel setup is skipped.
+When someone dies and at least two players are left, the ball keeps flying and goes after the player it's heading toward. The final-duel setup is skipped.
 
 ### Tracing mode
 
-If you're the target, you have to **keep the ball in view** (by default within 45° of your crosshair). Look away for more than about 0.3 s and you can't deflect.
+If you're the target, you have to **keep the ball in view** (by default within 45° of your crosshair). Look away for more than about 0.3 s and your deflect doesn't work until you look at the ball again. A dash still does.
 
 ### X-ray
 
@@ -115,4 +113,4 @@ The bot isn't held to tracing mode or anti-orbit, and it isn't listed on the kil
 
 ### Anti-orbit
 
-"Orbiting" means keeping a slow ball circling you instead of deflecting it, to stall. With anti-orbit on, if you're the target, the ball stays within 14 m of you, and it's slower than 80 for about 5.5–7.5 seconds, you're put to sleep for 5 s and knocked away (these are the defaults; the host can change them). The longer you keep orbiting, the shorter the timer gets.
+"Orbiting" means keeping a slow ball circling you instead of deflecting it, to stall. The game doesn't look for circles. With anti-orbit on, if you're the target and a ball slower than 80 is within 14 m of you, a 7.5 s timer starts. If the ball is still that close and slow when it ends, you're put to sleep for 5 s and knocked away. If it keeps happening, the next timers get shorter, down to 5.5 s. These are the defaults; the host can change them.

@@ -81,7 +81,7 @@ def collisionTarget():
     if prevTarget.isUsingAbility1():
         dashBall()
     if prevTarget.Critslash == true:
-        #ballSpeed = min(ballSpeedCap, ballSpeed * 1.2)
+        ballSpeed = min(ballSpeedCap, ballSpeed * max(CRIT_SPEEDUP, ballFeel[BallFeel.DEFLECT_SPEEDUP]))
         prevTarget.Critalert = true
         prevTarget.Critslash = false
     else:

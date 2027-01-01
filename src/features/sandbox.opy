@@ -161,7 +161,8 @@ rule "Sandbox - Show ball spawnpoint and direction":
     @Condition ballIsOut == false
     
     createEffect(getAllPlayers(), Effect.ORB, Color.GREEN, sandboxState[SandboxField.BALL_POSITION], 0.2, EffectReeval.POSITION_AND_RADIUS)
-    createEffect(getAllPlayers(), Effect.ORB, Color.YELLOW, sandboxState[SandboxField.BALL_POSITION] + sandboxState[SandboxField.BALL_DIRECTION], 0.1, EffectReeval.POSITION_AND_RADIUS)
+    #The direction is the point the ball starts towards ("Active game - spawn ball"), not an offset from the spawn point
+    createEffect(getAllPlayers(), Effect.ORB, Color.YELLOW, sandboxState[SandboxField.BALL_DIRECTION], 0.1, EffectReeval.POSITION_AND_RADIUS)
 
 
 rule "Sandbox - Controls desc":
