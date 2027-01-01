@@ -4,6 +4,7 @@ Notable changes to Genji Ball CE. Add a line under **Unreleased** in your PR. It
 
 ## Unreleased
 
+- Custom abilities: **Critical slash** works. The hit makes the ball 20 % faster (or "speed per deflect", when a host set that higher), up to the max speed. Since v1.3.1 its boost was switched off and the hit also skipped the usual 5 %, so it was slower than a normal hit. The 1.2 is the original author's number, which was commented out. Only with "custom abilities" on, which is off by default and which no preset turns on. Ball feel label (feel-lock updated).
 - Sandbox: the yellow marker is now drawn at the point the ball starts towards. It was drawn at that point plus the spawn point, so it was wrong unless the spawn point was 0, 0, 0. How the ball launches is unchanged.
 - `docs/playing.md` and `docs/hosting.md` corrected against the code: who can be the next target after a miss, double sens, the target's aura, custom abilities, endless mode, tracing mode, anti-orbit, anti-ghost, the ledge fix and Sandbox.
 - "30 - Player > double sens" is on by default (players can press Ultimate to switch aim speed). Hosts can still turn it off; no preset forces it.

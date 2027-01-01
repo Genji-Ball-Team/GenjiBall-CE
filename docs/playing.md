@@ -69,11 +69,9 @@ Each player gets one extra ability. **Hold Reload** while the ball isn't out to 
 | 1 | **Super jump**: jump very high | Crouch on the ground, then Jump | 10 s |
 | 2 | **Switch target**: steal the target and turn the ball toward you. Press it twice quickly to take the target *without* turning the ball | Ultimate (while the ball is out and you're not the target) | 20 s (15 s when pressed twice) |
 | 3 | **Blink**: teleport up to 20 m where you're looking. You can go past the ball, but it can still hit you where you land | Ultimate | 10 s |
-| 4 | **Critical slash**: your next hit is a crit | Ultimate | 17 s after the crit hit |
+| 4 | **Critical slash**: your next hit makes the ball 20% faster instead of 5% | Ultimate | 17 s after that hit |
 
 Cooldowns reset for every new round and for the final duel.
-
-> Known issue since v1.3.1, where the ability was added: the rule that gives Critical slash its speed boost (`Gb Abilities - stack crit slashes`) is disabled. A crit hit currently also skips the normal 5% speed-up, so a normal hit is better. See `src/features/abilities-experimental.opy`.
 
 ### Duels
 

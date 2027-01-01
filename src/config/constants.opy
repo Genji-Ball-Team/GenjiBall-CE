@@ -304,6 +304,9 @@ enum BallFeel:
     FAST_BALL_SPEED     #above this ballSpeed, "Collision - collision check" also checks points between frames
     RELIABLE_HITS       #"reliable hit detection": "Collision - collision check" runs at every ballSpeed
 
+#A Critical slash multiplies ballSpeed by this, or by "speed per deflect" when a host set that higher
+#!define CRIT_SPEEDUP 1.2
+
 #ballFeel with "custom ball feel" off, in BallFeel order: the v1.3.2 values
 #!define BALL_FEEL_DEFAULTS [false, 1.05, 1.9, 1.75, 5, 6, 0.05, 0.3, 0.5, 150, false]
 

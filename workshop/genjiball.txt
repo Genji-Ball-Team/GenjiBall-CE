@@ -1809,7 +1809,7 @@ rule ("Collision - collision sub") {
             Call Subroutine(dashBall);
         End;
         If(Compare((Global.prevTarget).Critslash, ==, True));
-            "ballSpeed = min(ballSpeedCap, ballSpeed * 1.2)"
+            Set Global Variable(ballSpeed, Min(Global.ballSpeedCap, Multiply(Global.ballSpeed, Max(1.2, Value In Array(Global.ballFeel, 1)))));
             Set Player Variable(Global.prevTarget, Critalert, True);
             Set Player Variable(Global.prevTarget, Critslash, False);
         Else;
